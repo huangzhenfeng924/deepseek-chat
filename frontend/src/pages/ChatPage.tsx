@@ -1,4 +1,6 @@
 import { useEffect } from 'react'
+import Composer from '../components/Composer'
+import MessageList from '../components/MessageList'
 import Sidebar from '../components/Sidebar'
 import { useChatStore } from '../store/chat'
 
@@ -6,6 +8,7 @@ export default function ChatPage() {
   const init = useChatStore((s) => s.init)
   const config = useChatStore((s) => s.config)
   const model = useChatStore((s) => s.model)
+  const messages = useChatStore((s) => s.messages)
 
   useEffect(() => {
     void init()
@@ -26,14 +29,16 @@ export default function ChatPage() {
           )}
         </header>
 
-        <section className="flex flex-1 flex-col items-center justify-center text-gray-400">
-          <p className="text-lg">开始新的对话</p>
-          <p className="mt-1 text-sm">在下方输入你的问题</p>
-        </section>
+        {messages.length === 0 ? (
+          <section className="flex flex-1 flex-col items-center justify-center text-gray-400">
+            <p className="text-lg">开始新的对话</p>
+            <p className="mt-1 text-sm">在下方输入你的问题</p>
+          </section>
+        ) : (
+          <MessageList />
+        )}
 
-        <footer className="border-t border-gray-100 p-4 text-center text-xs text-gray-400">
-          输入区将在下一步接入
-        </footer>
+        <Composer />
       </main>
     </div>
   )
