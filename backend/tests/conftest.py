@@ -1,7 +1,7 @@
 import os
 
 os.environ["DATABASE_URL"] = "sqlite+aiosqlite://"
-os.environ["JWT_SECRET"] = "test-secret"
+os.environ["JWT_SECRET"] = "test-secret-0123456789abcdef0123456789"
 os.environ["LLM_PROVIDER"] = "mock"
 os.environ["SEARCH_PROVIDER"] = "mock"
 os.environ["CORS_ORIGINS"] = "http://localhost:5173"
